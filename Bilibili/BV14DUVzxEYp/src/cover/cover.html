@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/site/material-icons/material-icons.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1200px;overflow:hidden;background:#04100d;color:#ecfff9;font-family:'Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
+  #bg{position:absolute;inset:0;background:
+    radial-gradient(900px 640px at 1380px 520px, rgba(22,205,165,.24), transparent 62%),
+    radial-gradient(760px 560px at 240px 980px, rgba(16,120,130,.22), transparent 65%),
+    linear-gradient(140deg,#03100d 0%,#071b17 48%,#03110e 100%)}
+  #grid{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(80,230,195,.08) 1px, transparent 1px),linear-gradient(90deg, rgba(80,230,195,.08) 1px, transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 55% 45%, #000 30%, transparent 78%)}
+  #scan{position:absolute;inset:0;opacity:.25;background:repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px)}
+  #vine{position:absolute;inset:0;box-shadow:inset 0 0 240px 80px rgba(1,5,4,.72)}
+  .heading{font-family:'Smiley Sans','Noto Sans CJK SC',sans-serif;font-weight:400;line-height:1}
+  .grad{background:linear-gradient(92deg,#8bf9d3 0%,#19d3ab 48%,#6cf5b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mono{font-family:'Fira Code',monospace}
+  .amber{color:#ffcf66}
+  #brand{position:absolute;left:86px;top:64px;display:flex;align-items:center;gap:14px}
+  #brand img{width:46px;height:46px;border-radius:11px;box-shadow:0 0 24px rgba(25,211,171,.45)}
+  #brand .b1{font-size:25px;font-weight:800;letter-spacing:1px}
+  #brand .b2{font-family:'Fira Code',monospace;font-size:14px;color:#8fb4aa;margin-top:2px}
+  #badges{position:absolute;left:88px;top:168px;display:flex;gap:12px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:700;padding:9px 16px;border-radius:10px}
+  .badge.solid{background:linear-gradient(90deg,#6cf5b6,#19d3ab);color:#04130f}
+  .badge.ghost{background:rgba(25,211,171,.1);border:1px solid rgba(25,211,171,.4);color:#a9f5de}
+  .badge.warn{background:linear-gradient(90deg,#ffd97a,#ffb347);color:#1b1200}
+  #t1{position:absolute;left:84px;top:232px;font-size:62px;letter-spacing:1px}
+  #t2{position:absolute;left:84px;top:312px;font-size:62px;letter-spacing:1px}
+  #big{position:absolute;left:70px;top:388px;font-size:250px;letter-spacing:8px;filter:drop-shadow(0 0 52px rgba(25,211,171,.35))}
+  #bar{position:absolute;left:96px;top:676px;width:760px;height:11px;border-radius:6px;background:linear-gradient(90deg,#8bf9d3,#19d3ab 60%,rgba(25,211,171,0))}
+  #feats{position:absolute;left:88px;top:712px;display:flex;gap:12px;flex-wrap:wrap;width:940px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(25,211,171,.12);border:1px solid rgba(60,230,190,.4);color:#b7f8e5;font-size:22px;font-weight:700;white-space:nowrap}
+  .chip.amber{background:rgba(255,207,102,.12);border-color:rgba(255,207,102,.45);color:#ffe1a6}
+  #url{position:absolute;left:86px;top:820px;display:flex;align-items:center;gap:18px;padding:18px 30px 18px 22px;border-radius:28px;background:linear-gradient(100deg,rgba(16,50,42,.95),rgba(8,27,23,.93));border:1px solid rgba(90,240,205,.38);box-shadow:0 26px 80px rgba(0,0,0,.5),0 0 70px rgba(20,200,165,.16)}
+  #url img{width:80px;height:80px;border-radius:18px;box-shadow:0 0 34px rgba(25,211,171,.45)}
+  #url .u1{font-size:26px;font-weight:800;letter-spacing:2px;color:#d9fff4;display:flex;align-items:center;gap:12px}
+  #url .u2{font-family:'Fira Code',monospace;font-weight:700;font-size:56px;letter-spacing:0;margin-top:2px;white-space:nowrap}
+  #foot{position:absolute;left:90px;top:1032px;font-size:23px;color:#8fb4aa;letter-spacing:1px}
+  #foot b{color:#d9fff4}
+  #wm{position:absolute;right:40px;top:34px;font-family:'Smiley Sans',sans-serif;font-size:290px;color:rgba(30,130,112,.14);letter-spacing:-6px}
+
+  .phone{position:absolute;width:482px;height:1032px}
+  .phone .frame{position:absolute;inset:0;border-radius:66px;background:linear-gradient(155deg,#243833 0%,#0b1513 32%,#101f1c 62%,#1e332d 100%);box-shadow:0 40px 110px rgba(0,0,0,.7),0 0 0 1px rgba(150,255,230,.16),0 0 90px rgba(16,190,155,.24)}
+  .phone .screen{position:absolute;left:16px;top:16px;width:450px;height:1000px;border-radius:50px;overflow:hidden;background:#05100e}
+  .phone .screen img{width:450px;height:1000px;display:block}
+  .phone .notch{position:absolute;left:50%;top:30px;width:112px;height:28px;margin-left:-56px;background:#020706;border-radius:18px;z-index:6}
+  .phone .glass{position:absolute;left:16px;top:16px;width:450px;height:1000px;border-radius:50px;z-index:5;background:linear-gradient(118deg,rgba(255,255,255,.1) 0%,transparent 30%)}
+  .tag{position:absolute;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:16px;background:linear-gradient(180deg,rgba(13,40,34,.96),rgba(7,23,20,.96));border:1px solid rgba(90,240,205,.4);box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:23px;font-weight:800;color:#eafff8;white-space:nowrap}
+  .tag .material-icons{color:#6ff0c8;font-size:28px}
+  .tag.amber{border-color:rgba(255,207,102,.5);color:#ffe4ad}
+  .tag.amber .material-icons{color:#ffcf66}
+  #fox{position:absolute;right:8px;bottom:-6px;width:250px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55))}
+  #bubble{position:absolute;right:238px;bottom:190px;background:#0f2c26;border:1px solid rgba(90,240,205,.42);color:#c9fbee;padding:11px 18px;border-radius:18px 18px 5px 18px;font-size:24px;font-weight:800}
+</style>
+</head>
+<body>
+  <div id="bg"></div><div id="grid"></div><div id="scan"></div><div id="vine"></div>
+  <div id="wm">04</div>
+
+  <div id="brand">
+    <img src="../../assets/site/fdn_icon.avif">
+    <div><div class="b1">FCL 下载站</div><div class="b2">foldcraftlauncher.cn · 玩家社区公益下载站</div></div>
+  </div>
+
+  <div id="badges">
+    <span class="badge solid">第 4 次重制</span>
+    <span class="badge ghost">非官方 · 公益免费 · 完全开源</span>
+  </div>
+
+  <div id="t1" class="heading">手机玩《我的世界》<span class="amber">Java 版</span></div>
+  <div id="t2" class="heading">资源下载，认准</div>
+  <div id="big" class="heading grad">这一个站</div>
+  <div id="bar"></div>
+
+  <div id="feats">
+    <span class="chip"><i class="material-icons" style="font-size:24px">filter_alt</i>系统筛选 · 自动勾选</span>
+    <span class="chip"><i class="material-icons" style="font-size:24px">memory</i>架构高亮 · 匹配即推荐</span>
+    <span class="chip amber"><i class="material-icons" style="font-size:24px">push_pin</i>粘滞表头 · 重点体验</span>
+    <span class="chip"><i class="material-icons" style="font-size:24px">language</i>7 种语言 · RTL</span>
+  </div>
+
+  <div id="url">
+    <img src="../../assets/site/fdn_icon.avif">
+    <div>
+      <div class="u1">FCL 下载站 <span class="badge warn" style="font-size:18px;padding:5px 12px">认准主域名</span></div>
+      <div class="u2 grad">foldcraftlauncher.cn</div>
+    </div>
+  </div>
+  <div id="foot">别再在各种<b class="mono" style="color:#9ff3dc">奇奇怪怪</b>的网站里碰运气了</div>
+
+  <!-- 背景手机 -->
+  <div class="phone" style="left:1156px;top:236px;transform:rotate(-9deg) scale(.62);opacity:.78">
+    <div class="frame"></div>
+    <div class="screen"><img src="../../assets/shots/list_filter_launcher_renderer.png"></div>
+    <div class="notch"></div><div class="glass"></div>
+  </div>
+  <div class="phone" style="left:1560px;top:330px;transform:rotate(9deg) scale(.64);opacity:.8">
+    <div class="frame"></div>
+    <div class="screen"><img src="../../assets/shots/home.png"></div>
+    <div class="notch"></div><div class="glass"></div>
+  </div>
+
+  <!-- 主手机：下载页 -->
+  <div class="phone" style="left:1240px;top:120px;transform:rotate(-3deg) scale(.86)">
+    <div class="frame"></div>
+    <div class="screen"><img src="../../assets/shots/down_fcl_table.png" style="transform:translate(-18px,-20px) scale(1.06);transform-origin:0 0"></div>
+    <div class="notch"></div><div class="glass"></div>
+  </div>
+
+  <div class="tag" style="left:1030px;top:312px"><i class="material-icons">filter_alt</i>自动识别系统</div>
+  <div class="tag amber" style="left:1218px;top:782px;font-size:20px"><i class="material-icons">verified</i>已匹配当前架构 · arm64-v8a</div>
+
+  <img id="fox" src="../../assets/site/fox-corner.avif">
+  <div id="bubble">认准这里呜~</div>
+</body>
+</html>

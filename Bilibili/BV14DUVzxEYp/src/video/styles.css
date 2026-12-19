@@ -1,0 +1,218 @@
+:root {
+  --bg0: #040b0a;
+  --bg1: #081714;
+  --ink: #ecfff9;
+  --muted: #8fb4aa;
+  --teal: #19d3ab;
+  --teal2: #00bfa5;
+  --green: #6cf5b6;
+  --amber: #ffcf66;
+  --pink: #ff5c8a;
+  --panel: rgba(10, 30, 26, 0.9);
+  --line: rgba(84, 236, 198, 0.22);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg0);
+  color: var(--ink);
+  font-family: 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#bg { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 0; }
+#glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+#vignette {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, transparent 40%, rgba(1, 5, 4, 0.55) 82%, rgba(1, 4, 3, 0.92) 100%);
+}
+#scan {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0.22;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 4px);
+}
+
+#topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 62px; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 46px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 18px rgba(25,211,171,.35); }
+.brand .b1 { display: block; font-size: 19px; font-weight: 700; letter-spacing: 1px; }
+.brand .b2 { display: block; font-family: 'Fira Code', monospace; font-size: 12px; color: var(--muted); letter-spacing: .5px; margin-top: 1px; }
+#chap-wrap { display: flex; align-items: center; gap: 18px; }
+#chap-dashes { display: flex; gap: 6px; align-items: center; }
+#chap-dashes i { display: block; width: 18px; height: 4px; border-radius: 2px; background: rgba(150, 210, 195, 0.2); }
+#chap-dashes i.done { background: rgba(25, 211, 171, 0.55); }
+#chap-dashes i.cur { background: var(--green); box-shadow: 0 0 10px rgba(108,245,182,.7); width: 30px; }
+#chap-label { font-size: 16px; color: #cfece3; letter-spacing: 1px; min-width: 230px; text-align: right; }
+#chap-label b { font-family: 'Fira Code', monospace; color: var(--teal); margin-right: 8px; }
+#progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,0.05); z-index: 45; }
+#progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #00897b, #19d3ab 55%, #7df7c6); box-shadow: 0 0 14px rgba(60, 240, 190, .6); }
+
+#stage { position: absolute; inset: 0; z-index: 10; }
+.scene { position: absolute; inset: 0; display: none; }
+.scene.active { display: block; }
+
+/* ---------- 通用组件 ---------- */
+.heading { font-family: 'Smiley Sans', 'Noto Sans CJK SC', sans-serif; font-weight: 400; line-height: 1.04; letter-spacing: 1px; }
+.grad { background: linear-gradient(92deg, #7df7cc 0%, #19d3ab 46%, #6cf5b6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.amber { color: var(--amber); }
+.muted { color: var(--muted); }
+.mono { font-family: 'Fira Code', monospace; }
+.kicker {
+  font-family: 'Fira Code', monospace; font-size: 15px; letter-spacing: 3px;
+  color: var(--teal); text-transform: uppercase; display: flex; align-items: center; gap: 10px;
+}
+.kicker::before { content: ''; width: 26px; height: 2px; background: var(--teal); display: block; }
+
+.card {
+  position: absolute;
+  background: linear-gradient(180deg, rgba(13, 37, 32, 0.92), rgba(7, 22, 19, 0.94));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+.card.amber-card { border-color: rgba(255, 207, 102, 0.32); }
+.card h3 { font-size: 27px; font-weight: 800; letter-spacing: .5px; margin-bottom: 8px; }
+.card h4 { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
+.card p { font-size: 18px; line-height: 1.55; color: #b5d6cc; }
+.card .mini { font-family: 'Fira Code', monospace; font-size: 13px; color: #79b7a6; letter-spacing: 1px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(25, 211, 171, 0.10);
+  border: 1px solid rgba(60, 230, 190, 0.34);
+  color: #a9f5de; font-size: 16px; font-weight: 600; white-space: nowrap;
+}
+.chip.amber { background: rgba(255, 207, 102, 0.1); border-color: rgba(255, 207, 102, 0.4); color: #ffe0a1; }
+.chip.pink { background: rgba(255, 92, 138, 0.1); border-color: rgba(255, 92, 138, 0.4); color: #ffb3c8; }
+.chip.solid { background: linear-gradient(90deg, #0fae90, #25d6ad); color: #04120f; border-color: transparent; }
+.chip .mi { font-size: 18px; line-height: 1; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Fira Code', monospace; font-size: 14px; letter-spacing: 1px;
+  padding: 6px 12px; border-radius: 8px; color: #06120f; font-weight: 700;
+  background: linear-gradient(90deg, #62f0c0, #19d3ab);
+}
+.badge.ghost { background: rgba(25,211,171,.1); color: #9ff3dc; border: 1px solid rgba(25,211,171,.35); font-weight: 500; }
+.badge.warn { background: linear-gradient(90deg, #ffd97a, #ffb347); }
+
+/* ---------- 手机壳 ---------- */
+.phone { position: absolute; left: 0; top: 0; width: 482px; height: 1032px; }
+.phone .frame {
+  position: absolute; inset: 0; border-radius: 66px;
+  background: linear-gradient(155deg, #243833 0%, #0b1513 32%, #101f1c 62%, #1e332d 100%);
+  box-shadow: 0 46px 120px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(150, 255, 230, 0.14),
+    0 0 110px rgba(16, 190, 155, 0.2), inset 0 0 0 3px rgba(0, 0, 0, 0.55);
+}
+.phone .frame::after {
+  content: ''; position: absolute; inset: 7px; border-radius: 59px;
+  border: 1px solid rgba(190, 255, 240, 0.08); pointer-events: none;
+}
+.phone .btn { position: absolute; width: 4px; border-radius: 2px; background: #223b35; }
+.phone .btn.pw { right: -3px; top: 240px; height: 86px; }
+.phone .btn.v1 { left: -3px; top: 200px; height: 54px; }
+.phone .btn.v2 { left: -3px; top: 272px; height: 54px; }
+.phone .screen {
+  position: absolute; left: 16px; top: 16px; width: 450px; height: 1000px;
+  border-radius: 50px; overflow: hidden; background: #05100e;
+  box-shadow: inset 0 0 0 1px rgba(150, 255, 230, 0.08);
+}
+.phone .screen img { position: absolute; left: 0; top: 0; width: 450px; height: 1000px; transform-origin: 0 0; }
+.phone .notch {
+  position: absolute; left: 50%; top: 30px; width: 112px; height: 28px; margin-left: -56px;
+  background: #020706; border-radius: 18px; z-index: 6;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.phone .notch::after {
+  content: ''; position: absolute; right: 16px; top: 9px; width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #22485d, #08131a 70%);
+}
+.phone .glass {
+  position: absolute; left: 16px; top: 16px; width: 450px; height: 1000px; border-radius: 50px;
+  pointer-events: none; z-index: 5;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 16%, transparent 34%);
+}
+.phone .rim {
+  position: absolute; left: 16px; top: 16px; width: 450px; height: 1000px; border-radius: 50px;
+  pointer-events: none; z-index: 4; box-shadow: inset 0 0 0 1px rgba(130, 255, 225, 0.12);
+}
+.phone .label {
+  position: absolute; left: 50%; bottom: -42px; transform: translateX(-50%);
+  font-family: 'Fira Code', monospace; font-size: 15px; color: #8fc2b4; white-space: nowrap;
+  padding: 5px 14px; border-radius: 999px; background: rgba(8, 26, 22, 0.85); border: 1px solid var(--line);
+}
+
+/* ---------- 代码卡片 ---------- */
+.code-card {
+  position: absolute; background: #061110; border: 1px solid rgba(84, 236, 198, 0.2);
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.code-head {
+  display: flex; align-items: center; gap: 10px; padding: 11px 16px;
+  background: linear-gradient(180deg, rgba(18, 44, 38, 0.95), rgba(10, 27, 24, 0.95));
+  border-bottom: 1px solid rgba(84, 236, 198, 0.14);
+}
+.code-head .dots { display: flex; gap: 6px; margin-right: 6px; }
+.code-head .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: #ff5f57; }
+.code-head .dots i:nth-child(2) { background: #febc2e; }
+.code-head .dots i:nth-child(3) { background: #28c840; }
+.code-head .fname { font-family: 'Fira Code', monospace; font-size: 15px; color: #bfe7dc; }
+.code-head .tag {
+  margin-left: auto; font-family: 'Fira Code', monospace; font-size: 12px; letter-spacing: 1px;
+  color: #06201a; background: linear-gradient(90deg, #6cf5b6, #19d3ab); padding: 4px 10px; border-radius: 6px; font-weight: 700;
+}
+.code-body {
+  padding: 16px 18px 18px 12px; display: flex; gap: 14px;
+  font-family: 'Fira Code', monospace; font-size: 19px; line-height: 1.56; color: #d9f4ec;
+}
+.code-body .lns { text-align: right; color: #3f6c61; user-select: none; white-space: pre; line-height: inherit; }
+.code-body pre { white-space: pre; font-family: inherit; line-height: inherit; }
+.code-body .k { color: #ff8fb1; }
+.code-body .s { color: #ffe08a; }
+.code-body .c { color: #5e9a8b; font-style: italic; }
+.code-body .n { color: #8fd3ff; }
+.code-body .f { color: #7df7cc; }
+.code-body .p { color: #ffb86b; }
+
+/* ---------- 连线标注 ---------- */
+.conn { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 20; overflow: visible; }
+.conn path { fill: none; stroke: #3fe7c0; stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(60, 235, 195, 0.45)); }
+.conn path.dash { stroke-dasharray: 9 9; opacity: 0.8; }
+.conn circle.ring { fill: none; stroke: #63f2c8; stroke-width: 2.2; }
+.conn circle.dot { fill: #7df7cc; }
+
+#sweep {
+  position: absolute; top: -260px; left: 0; width: 440px; height: 1600px; z-index: 88;
+  transform: rotate(14deg); pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(70, 255, 215, 0.55) 30%, rgba(255, 255, 255, 0.92) 50%, rgba(70, 255, 215, 0.55) 70%, transparent);
+  filter: blur(3px); mix-blend-mode: screen;
+}
+#flash { position: absolute; inset: 0; background: #bafff0; opacity: 0; z-index: 89; pointer-events: none; mix-blend-mode: screen; }
+
+/* ---------- 场景专属小件 ---------- */
+.swatch { position: relative; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+.stat-big { font-family: 'Smiley Sans', sans-serif; font-size: 92px; line-height: 1; }
+.stat-cap { font-size: 18px; color: var(--muted); margin-top: 10px; letter-spacing: 1px; }
+.hr { height: 1px; background: linear-gradient(90deg, transparent, rgba(90, 235, 200, 0.35), transparent); }
+.os-card { position: absolute; text-align: center; }
+.os-card .tag {
+  font-family: 'Fira Code', monospace; font-size: 17px; padding: 7px 16px; border-radius: 999px;
+  display: inline-block; margin-bottom: 14px; letter-spacing: 1px;
+}
+.glitch-line { height: 2px; background: linear-gradient(90deg, transparent, rgba(100, 255, 220, .5), transparent); }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(25, 211, 171, 0.12); border: 1px solid rgba(60, 230, 190, 0.3); color: #8ff0d6; font-size: 22px;
+}

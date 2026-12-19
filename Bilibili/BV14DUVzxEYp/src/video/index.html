@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../../assets/site/material-icons/material-icons.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg" width="1920" height="1080"></canvas>
+  <div id="scan"></div>
+  <div id="vignette"></div>
+
+  <header id="topbar">
+    <div class="brand">
+      <img src="../../assets/site/fdn_icon.avif" alt="">
+      <div>
+        <span class="b1">FCL 下载站</span>
+        <span class="b2">foldcraftlauncher.cn · 玩家社区公益下载站</span>
+      </div>
+    </div>
+    <div id="chap-wrap">
+      <div id="chap-dashes"></div>
+      <div id="chap-label"></div>
+    </div>
+  </header>
+  <div id="progress"><div id="progress-fill"></div></div>
+
+  <main id="stage"></main>
+  <div id="sweep"></div>
+  <div id="flash"></div>
+
+  <script src="core.js"></script>
+  <script src="scenes1.js"></script>
+  <script src="scenes2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

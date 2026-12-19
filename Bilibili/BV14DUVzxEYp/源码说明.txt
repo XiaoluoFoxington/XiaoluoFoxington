@@ -1,0 +1,80 @@
+FCL 下载站宣传片 · 视频源码说明
+====================================================
+
+一、这是什么
+本目录是《FCL 下载站宣传片》的完整可复现源码：
+  · 网站截图 / 滚动实况帧序列抓取（Playwright）
+  · 中文旁白（edge-tts API 合成，逐句时间轴）
+  · 原创 BGM 与音效（numpy/scipy 从零程序合成，无外部采样）
+  · 自动混音（人声侧链闪避 + 两遍 loudnorm 到 -14 LUFS）
+  · 1920×1080 / 30fps 动态画面舞台（原生 HTML/CSS/JS，由 Playwright + CDP 逐帧截取）
+  · ffmpeg 编码、软字幕（SRT + ASS）生成、B 站封面渲染
+
+二、目录结构
+src/
+  capture/
+    common.py            抓图公共库：UA/平台模拟、干净状态等待、截图工具
+    seed.py              通过站点自带“网站公告”与“不再显示”按钮初始化干净浏览状态
+    capture_shots.py     全站静态截图（450×1000 CSS × DPR3 → 1350×3000，9:20 竖屏深色）
+    capture_shots2.py    下载页指定线路 / 收起筛选 / 多系统 / 系统需求警告补充截图
+    recapture.py         复拍 theme_alt 与阿拉伯语 RTL 首页（等待 toast 消失）
+    capture_clips.py     真实滚动实况帧序列（粘滞表头、首列冻结、横向粘滞）
+  audio/
+    narration.json       41 句旁白文本与场景映射
+    generate_tts.py      edge-tts 合成 + 首尾静音裁剪 + 响度归一 + 逐句时长
+    build_timeline.py    时间轴生成（场景边界吸附 120BPM 小节线，总长 241.333s）
+    synth_bgm.py         120BPM 原创电子 BGM（Am–F–C–G，鼓/贝斯/Pad/Arp/Lead/FX）
+    mix_audio.py         旁白 + BGM 侧链闪避 + 音效 + loudnorm 母带
+  video/
+    index.html / styles.css / core.js / scenes1.js / scenes2.js / app.js
+                         1920×1080 舞台；window.__renderFrame(t) 按时间纯函数式渲染
+  render/
+    make_subs.py         SRT + ASS 软字幕（语义切分，避免切断网址/版本号）
+    render_frames.py     Playwright + CDP 逐帧渲染（JPEG 序列）
+    encode.py            H.264 High / AAC 320k 成片 + 内嵌 mov_text 软字幕版本
+  cover/
+    cover.html           封面主稿（1920×1200，16:10，重要内容位于中部 1080）
+    render_cover.py      输出 1146×717（B 站推荐）与 1920×1080（16:9）
+  build_all.sh           一键重建脚本
+assets/
+  shots/                 30 张真实站点截图（深色、9:20、无公告/加载中/提示遮挡）
+  clips/                 5 组 30fps 滚动实况帧序列（900×2000）
+  audio/vo/              逐句配音 wav/mp3；timeline.json / vo_meta.json
+  site/                  站点图标、贡献者头像、狐狸吉祥物、Material Icons 字体
+  fcl_releases.json      真实 GitHub Releases 数据（版本历史页展示用）
+  storage_state.json     干净浏览状态（已读公告、已关闭提示、默认收藏）
+
+三、素材与版权说明
+  · 网站界面截图与滚动帧：来自本地托管的开源仓库 FCL.downsite.NEW 真实页面，
+    使用设备 UA / platform 模拟（Android arm64、Windows x86_64、Linux x86_64）
+    触发站点真实的系统筛选与架构高亮逻辑，未直接改动页面 DOM。
+  · 版本历史数据：真实 GitHub Releases API 返回值（缓存为 fcl_releases.json）。
+  · 旁白：edge-tts（zh-CN-YunxiNeural，rate +10%）合成，仅用于本宣传片。
+  · BGM 与所有音效：由 synth_bgm.py / mix_audio.py 程序合成，无第三方采样。
+  · 字体：得意黑 Smiley Sans、Noto Sans CJK SC、Fira Code、Material Icons（Apache 2.0）。
+  · 不包含四个参考仓库本体，也不包含逐帧 PNG/JPG 等渲染中间产物。
+
+四、关键实现说明
+  · 截图干净状态：在干净上下文中打开首页 → 打开抽屉点击“网站公告”标题（标记已读）
+    → 详情页点击“不再显示”按钮；其余 toast 通过 wait_clean 等待其自然消失；
+    全程不粗暴删除 DOM。阿拉伯语页面单独等待公告 toast 消失后截取。
+  · 9:20 竖屏：截图分辨率 1350×3000，帧序列 900×2000；舞台中使用 450×1000 的手机壳
+    等比承载。整体为深色主题，所有截图均在深色模式（localStorage fdn-theme=dark）下抓取。
+  · 粘滞表头重点段落：使用真实页面滚动帧（Axolotl 35 行纵向滚动、横向滚动的表头文字
+    粘滞与操作列冻结、FCL 横向、资源列表横向/纵向），并展示仓库中真实源码片段。
+  · 代码片段：均摘自 FCL.downsite.NEW 真实文件（systemInfo.js / downloadFilter.js /
+    stickyTable.js / autoSelect.js / i18n.js / auto-sync.yml），仅作字幕级换行与截取。
+  · 声音：BGM 在人声段由旁白包络侧链压低约 8dB；成片响度约 -14 LUFS / TP ≤ -1.5 dBTP。
+  · 软字幕：成片未烧录字幕；交付 SRT 与 ASS（Noto Sans CJK SC 48px 白字描边），
+    另提供内嵌 mov_text 软字幕轨的 MP4 便于本地预览。
+
+五、重建
+  1. 克隆四个参考仓库到同级 repos/ 目录（见 B 站发布文案/交付说明）；
+  2. 安装依赖：playwright + chromium、ffmpeg、numpy/scipy/soundfile、edge-tts、pillow；
+  3. 运行：bash src/build_all.sh
+     （配音步骤需要可用 HTTPS_PROXY；若离线，可直接复用 assets/audio/vo/*.wav 与 timeline.json）
+
+六、时间轴（120BPM，单位：秒）
+  0–10 开场 | 10–28 认识 | 28–52 资源列表 | 52–72 详情/文档/历史 | 72–88 线路与版本
+  88–114 系统筛选 | 114–134 架构高亮 | 134–162 粘滞表头 | 162–184 主题/行为/语言
+  184–198 社区 | 198–224 技术力 | 224–241.33 结尾
